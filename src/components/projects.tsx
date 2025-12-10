@@ -3,7 +3,6 @@
 import ProjectsCard from "./projects_card";
 import { motion } from "framer-motion";
 import github from "../../public/github.png";
-import portfolio from "../../public/images/portfolio.png";
 import robotControl from "../../public/images/robot-control.png";
 import step from "../../public/images/step.jpeg";
 import { StaticImageData } from "next/image";
@@ -17,6 +16,15 @@ export type FeaturedProject = {
   tools: string[];
 };
 export const featuredProjects: FeaturedProject[] = [
+  {
+    title: "Suiball Hardware Wallet",
+    description:
+      "Currently working for the web3 hardware company suiball, to build a hardware wallet for the SUI ecosystem",
+    image: github,
+    url: "",
+    github_link: "https://github.com/Emmybrown775/my-led-control-app",
+    tools: ["TypeScript", "C", "Python", "SUI"],
+  },
   {
     title: "LED Control App",
     description:
