@@ -1,0 +1,33 @@
+/** Every drawing in src/assets/art, with the words a screen reader says for it. */
+export const artAlt = {
+  "da-vinci": "The da Vinci plotter drawing the robot on a whiteboard",
+  "omni-robot": "A flat robot on omni wheels with a circuit board on top",
+  "five-axis-arm": "A robot arm holding a green ball",
+  "finger-arcade": "An LED panel lit up with a heart, with a camera on top",
+  "hardware-wallet": "A hardware wallet with a tick on its screen",
+  "let-it-smoke": "A glowing green LED on a breadboard",
+  "swyft-mobility": "An electric delivery bicycle",
+  "step-to-sign": "A shoe with a circuit inside, sending a signal",
+  "part-broken-gear": "A gear with a crack and two teeth broken off",
+  "part-burnt-led": "A burnt-out LED, smoking",
+  "part-cable": "A cable snapped in the middle, sparking",
+  "part-chip": "A small black chip",
+  "part-esp32": "An ESP32 board",
+  "part-gears": "A small gear turning one twice its size",
+  "part-hand": "A hand pointing at a green light",
+  "part-key": "A green key",
+  "part-laptop": "A laptop showing arrows in four directions",
+  "part-nano": "An Arduino Nano board",
+  "part-phone-map": "A phone showing a route on a map",
+  "part-power": "A power supply",
+  "part-resistor": "A resistor",
+  "part-servo": "A servo motor with its arm raised",
+  "part-stopwatch": "A stopwatch that says 24h",
+  "part-wheel": "An omni wheel with rollers around its rim",
+  "robot-happy": "The robot, happy",
+  "robot-neutral": "The robot, looking at you",
+  "robot-unimpressed": "The robot, unimpressed",
+  "robot-wide": "The robot, wide-eyed",
+} as const;
+
+export type ArtName = keyof typeof artAlt;

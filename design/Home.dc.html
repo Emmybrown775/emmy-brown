@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home A, the track</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#007A2C}a:hover{color:#1D2022}
+a:focus-visible,button:focus-visible{outline:3px solid #029336;outline-offset:3px}
+.stage:focus-visible{outline:3px solid #EEFFEA;outline-offset:-6px}
+.g:hover{background:#029336 !important;color:#fff !important}
+@media(max-width:560px){.hd{display:none}}
+.m:hover{background:#fff !important}
+.blink,.wave{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+.wave{transform-origin:0% 100%;animation:wave .5s ease-in-out 1s 6 alternate}
+@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
+@keyframes wave{from{transform:none}to{transform:rotate(-26deg)}}
+@media(prefers-reduced-motion:reduce){.blink,.wave{animation:none}}
+.map{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 18px}
+.cell{order:var(--p)}.wide{display:none}
+@media(min-width:900px){.map{grid-template-columns:repeat(4,minmax(0,1fr));gap:84px 34px}.cell{order:var(--d)}.wide{display:block}.slim{display:none}}
+.k:hover{background:#38E070 !important;color:#1D2022 !important}
+.obj svg{transition:transform .25s}
+.obj:hover svg,.obj:focus-visible svg{transform:translateY(-14px) rotate(-2deg)}
+@media(prefers-reduced-motion:reduce){.map{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 18px}
+.cell{order:var(--p)}.wide{display:none}
+@media(min-width:900px){.map{grid-template-columns:repeat(4,minmax(0,1fr));gap:84px 34px}.cell{order:var(--d)}.wide{display:block}.slim{display:none}}
+.k:hover{background:#38E070 !important;color:#1D2022 !important}
+.obj svg{transition:none}}
+</style>
+</helmet>
+<div style="font-family: Manrope, sans-serif; color: #1D2022; background: #FFFFFF; overflow-x: clip">
+
+<header style="position: sticky; top: 0; z-index: 20; background: #EEFFEA; color: #1D2022">
+<div style="padding: 14px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px">
+<a href="Home.dc.html" aria-label="EmmyCodes home" style="display: flex; align-items: center; gap: 9px; color: #1D2022; text-decoration: none; font-size: 25px; letter-spacing: -0.06em; line-height: 1"><svg aria-hidden="true" width="36" height="36" viewBox="110 110 1200 1200" fill="#1D2022"><path d="M1189 349A600 600 0 0 0 172 972L316 925A443 443 0 0 1 891 306L459 478L463 621ZM231 1071A600 600 0 0 0 1248 448L1104 495A443 443 0 0 1 529 1114L961 942L957 799ZM957 539L463 714L463 881L957 706Z"></path></svg><span><b style="font-weight: 800">Emmy</b>Codes</span></a>
+<nav style="display: flex; align-items: center; gap: 0 26px; font-size: 16px; font-weight: 600"><a class="hd" href="#work" style="color: #1D2022; text-decoration: none; padding: 11px 0">Work</a><a class="hd" href="#videos" style="color: #1D2022; text-decoration: none; padding: 11px 0">Videos</a><a href="mailto:emmycodes775@gmail.com" style="background: #1D2022; color: #FFFFFF; text-decoration: none; padding: 11px 20px; border-radius: 99px; font-weight: 700">Work with me</a></nav>
+</div>
+</header>
+
+
+
+<section aria-label="Drive the robot" style="background: #EEFFEA; color: #1D2022">
+<div class="stage" ref="{{r.stage}}" tabindex="0" role="group" aria-label="Robot road. Use the left and right arrow keys to drive." onKeyDown="{{keyDown}}" onKeyUp="{{keyUp}}" onBlur="{{halt}}" onClick="{{tap}}" style="position: relative; height: clamp(440px, calc(44vw + 270px), 640px); overflow: hidden; cursor: pointer; user-select: none">
+<svg ref="{{r.svg}}" viewBox="0 0 1440 640" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" font-family="Space Grotesk, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="glow"><stop offset="0" stop-color="#029336" stop-opacity="0"></stop><stop offset=".5" stop-color="#029336" stop-opacity=".42"></stop><stop offset="1" stop-color="#029336" stop-opacity="0"></stop></linearGradient>
+<clipPath id="lit"><rect ref="{{r.lit}}" x="0" y="540" width="300" height="100"></rect></clipPath>
+</defs>
+<g ref="{{r.back}}" fill="#D2F3D7"><ellipse cx="980" cy="560" rx="340" ry="190"></ellipse><ellipse cx="1500" cy="560" rx="300" ry="130"></ellipse><ellipse cx="2050" cy="560" rx="420" ry="230"></ellipse><ellipse cx="2640" cy="560" rx="300" ry="150"></ellipse><ellipse cx="3200" cy="560" rx="380" ry="210"></ellipse><ellipse cx="3820" cy="560" rx="300" ry="140"></ellipse><ellipse cx="4300" cy="560" rx="420" ry="200"></ellipse></g>
+
+<rect x="-200" y="540" width="8800" height="100" fill="#007A2C"></rect>
+<path d="M-200 540H8600" stroke="#1D2022" stroke-width="5"></path>
+<g fill="none" stroke="#2A9450" stroke-width="7"><path d="{{trace}}"></path><path d="{{trace2}}" stroke-width="4"></path></g>
+<g clip-path="url(#lit)" fill="none" stroke="#EEFFEA" stroke-width="7"><path d="{{trace}}"></path></g>
+<g fill="#007A2C" stroke="#1D2022" stroke-width="5"><sc-for list="{{pads}}" as="p" hint-placeholder-count="7"><circle cx="{{p}}" cy="585" r="11"></circle></sc-for></g>
+
+<g transform="translate(1200 0)" fill="none" stroke="#1D2022" stroke-width="4">
+<path d="M40 480L10 540M260 480L290 540"></path><rect x="0" y="96" width="300" height="386" rx="10" fill="#FFFFFF"></rect><rect x="30" y="126" width="240" height="326" fill="#FFFFFF" stroke="none"></rect><path d="M15 116V462M285 116V462" stroke="#A9B8AD" stroke-width="5"></path>
+<path ref="{{r.sketch}}" stroke="#007A2C" stroke-width="4" d="M117.5 221.0C110.0 204.8 100.1 199.9 92.7 198.6M93.3 198.6A6.8 6.8 0 1 0 79.7 198.6A6.8 6.8 0 1 0 93.3 198.6M81.5 349.9C70.4 258.2 93.9 208.6 149.7 208.6C206.8 208.6 222.9 258.2 211.7 349.9C208.0 357.4 200.6 356.1 199.3 347.4C195.6 314.0 174.5 295.4 146.0 295.4C117.5 295.4 96.4 314.0 92.7 347.4C91.4 356.1 84.0 357.4 81.5 349.9ZM132.4 227.2H184.4C203.0 227.2 211.7 239.6 213.0 255.7C213.6 270.6 205.5 278.0 193.1 278.0H137.3C122.4 278.0 116.2 269.3 116.2 254.4C116.2 238.3 120.0 227.2 132.4 227.2ZM157.2 243.3V263.1M186.9 243.3V263.1M194.4 352.4A48.4 48.4 0 1 0 97.6 352.4A48.4 48.4 0 1 0 194.4 352.4M179.5 352.4A33.5 33.5 0 1 0 112.5 352.4A33.5 33.5 0 1 0 179.5 352.4M131.1 349.9L160.9 338.8M131.1 361.1L160.9 349.9M131.1 372.2L160.9 361.1M211.7 309.0C221.6 310.2 229.1 300.3 231.6 289.2M240.9 280.5A8.7 8.7 0 1 0 223.5 280.5A8.7 8.7 0 1 0 240.9 280.5"></path>
+<g ref="{{r.beam}}" transform="translate(0 218)"><rect x="6" y="-42" width="288" height="18" rx="3" fill="#029336" stroke="#FFFFFF" stroke-width="3"></rect></g>
+<g ref="{{r.pen}}" transform="translate(100 218)" stroke-width="3"><path d="M0 0L-5 -10V-54H5V-10Z" fill="#1D2022" stroke="#FFFFFF"></path><rect x="-19" y="-49" width="38" height="32" rx="5" fill="#FFFFFF" stroke="#1D2022"></rect><circle cx="0" cy="-33" r="5" fill="#38E070" stroke="none"></circle></g>
+</g>
+
+<g fill="#FFFFFF" stroke="#1D2022" stroke-width="4"><path d="M1700 540L1838 470V540Z"></path><path d="M2800 540L2662 470V540Z"></path></g>
+<g ref="{{r.omni}}" transform="translate(1950 0)" stroke="#1D2022" stroke-width="4">
+<rect x="-108" y="470" width="216" height="34" rx="5" fill="#007A2C"></rect><path d="M-60 487h70M30 487h20" fill="none"></path>
+<g transform="translate(-68 516)"><g ref="{{r.ow1}}"><circle r="23" fill="#FFFFFF"></circle><path d="M-14 0H14M0 -14V14" fill="none"></path></g></g><g transform="translate(68 516)"><g ref="{{r.ow2}}"><circle r="23" fill="#FFFFFF"></circle><path d="M-14 0H14M0 -14V14" fill="none"></path></g></g>
+</g>
+
+<g stroke="#1D2022" stroke-width="4"><path d="M3296 540L3316 396H3384L3404 540Z" fill="#FFFFFF"></path><path d="M3322 440h56M3318 470h64" fill="none"></path></g>
+<g fill="none"><path ref="{{r.arm}}" d="M3350 370L3230 280L3190 362" stroke="#1D2022" stroke-width="38"></path><path ref="{{r.arm2}}" d="M3350 370L3230 280L3190 362" stroke="#007A2C" stroke-width="30"></path></g>
+<circle cx="3350" cy="370" r="29" fill="#FFFFFF" stroke="#1D2022" stroke-width="4"></circle><circle cx="3350" cy="370" r="9" fill="#1D2022"></circle>
+<circle ref="{{r.elbow}}" cx="3230" cy="280" r="17" fill="#FFFFFF" stroke="#1D2022" stroke-width="4"></circle>
+<g ref="{{r.claw}}" transform="translate(3190 340)" fill="none" stroke="#1D2022" stroke-width="8"><path d="M0 -18V-6M0 -6L-20 6V24M0 -6L20 6V24"></path></g>
+
+<g stroke="#1D2022" stroke-width="4"><path d="M4190 490V540M4150 540H4230" fill="none"></path><rect x="4110" y="270" width="160" height="220" rx="20" fill="#FFFFFF"></rect><rect x="4128" y="290" width="124" height="112" rx="6" fill="#D2F3D7"></rect>
+<circle cx="4155" cy="446" r="17" fill="{{gateNo}}"></circle><circle cx="4225" cy="446" r="17" fill="{{gateYes}}"></circle></g>
+<g fill="#1D2022" font-size="18" font-weight="600"><text x="4140" y="322">{{w1}}</text><text x="4140" y="350">{{w2}}</text><text x="4140" y="384">{{w3}}</text></g>
+<g ref="{{r.door}}" stroke="#029336" stroke-width="9" fill="none"><path d="M4324 306V536M4352 306V536M4380 306V536M4312 322H4392M4312 520H4392"></path></g>
+<g stroke="#1D2022" stroke-width="4" fill="#FFFFFF"><rect x="4294" y="90" width="18" height="450"></rect><rect x="4392" y="90" width="18" height="450"></rect><rect x="4286" y="70" width="132" height="24" rx="4"></rect></g>
+
+<g transform="translate(5030 0)" stroke="#1D2022" stroke-width="4" fill="none">
+<path d="M20 446V540M340 446V540M0 430H360V448H0Z" fill="#FFFFFF"></path>
+<path d="M70 372H40V330H250V270M150 372H172M222 372H300V270" stroke="#029336" stroke-width="6"></path>
+<rect x="70" y="350" width="80" height="44" rx="4" fill="#007A2C"></rect><path d="M84 372h14M122 372h14M129 365v14"></path>
+<circle cx="176" cy="372" r="6" fill="#1D2022"></circle><circle cx="220" cy="372" r="6" fill="#1D2022"></circle><path d="{{lever}}" stroke-width="8"></path>
+<circle cx="275" cy="190" r="120" fill="#38E070" stroke="none" opacity="{{ledGlow}}"></circle>
+<path d="M235 270V190a40 40 0 0 1 80 0V270Z" fill="{{ledFill}}"></path><path d="M224 270h102"></path><path d="M262 262v-44l-12 -14M288 262v-58" stroke="{{ledPins}}"></path>
+<g ref="{{r.smoke}}" opacity="0" fill="#9AA3A0" stroke="none"><circle cx="275" cy="140" r="18"></circle><circle cx="296" cy="112" r="24"></circle><circle cx="262" cy="86" r="29"></circle></g>
+</g>
+
+<g ref="{{r.bike}}" transform="translate(5750 0)" fill="none" stroke="#1D2022" stroke-width="8">
+<g transform="translate(-20 492)"><g ref="{{r.bw1}}"><circle r="45" stroke-width="7"></circle><path d="M-42 0H42M0 -42V42M-30 -30L30 30M30 -30L-30 30" stroke-width="2.5"></path></g></g><g transform="translate(196 492)"><g ref="{{r.bw2}}"><circle r="45" stroke-width="7"></circle><path d="M-42 0H42M0 -42V42M-30 -30L30 30M30 -30L-30 30" stroke-width="2.5"></path></g></g>
+<path d="M-20 492L84 496L166 404L90 420L84 496M196 492L158 366H184M-20 492L-12 434" stroke="#029336" stroke-width="10"></path><path d="M158 366L188 356"></path>
+<rect x="-76" y="414" width="152" height="20" rx="5" fill="#007A2C" stroke-width="4"></rect><rect x="98" y="432" width="38" height="50" rx="6" fill="#FFFFFF" stroke-width="4" transform="rotate(4 117 457)"></rect>
+</g>
+
+<g transform="translate(6960 0)"><path d="M130 330V540M470 330V540" stroke="#1D2022" stroke-width="6"></path><rect x="0" y="130" width="600" height="206" rx="16" fill="#1D2022"></rect><text x="44" y="214" font-size="58" font-weight="700" letter-spacing="-2.5" fill="#FFFFFF">Your build goes</text><text x="44" y="284" font-size="58" font-weight="700" letter-spacing="-2.5" fill="#38E070">here next.</text></g>
+
+<g ref="{{r.bot}}" transform="translate(300 540)">
+<g ref="{{r.wheel}}" transform="translate(0 -46.4)"><g transform="scale(.58) translate(0 80)"><circle cx="0" cy="-80" r="80" fill="#454E50"></circle><circle cx="0" cy="-80" r="69.6" fill="#0E1112"></circle><g transform="translate(0 -80) scale(0.0987) translate(-710 -710)" fill="#EEFFEA"><path d="M1189 349A600 600 0 0 0 172 972L316 925A443 443 0 0 1 891 306L459 478L463 621ZM231 1071A600 600 0 0 0 1248 448L1104 495A443 443 0 0 1 529 1114L961 942L957 799ZM957 539L463 714L463 881L957 706Z"></path></g></g></g>
+<g ref="{{r.body}}"><g transform="scale(.58)">
+<g ref="{{r.ant}}"><path d="M-46 -292C-58 -318 -74 -326 -92 -328" fill="none" stroke="#76827D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="-96" cy="-328" r="12" fill="#029336"></circle></g>
+<path d="M-18 -302V-326H30V-302" fill="none" stroke="#029336" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-104 -84C-122 -232 -84 -312 6 -312C98 -312 124 -232 106 -84C100 -72 88 -74 86 -88C80 -142 46 -172 0 -172C-46 -172 -80 -142 -86 -88C-88 -74 -100 -72 -104 -84Z" fill="#FFFFFF" stroke="#1D2022" stroke-width="7" stroke-linejoin="round"></path><path d="M-104 -84C-122 -232 -84 -312 6 -312C-46 -296 -74 -238 -70 -128C-80 -116 -84 -102 -86 -88C-88 -74 -100 -72 -104 -84Z" fill="#A9DDB2"></path><path d="M-22 -282H62C92 -282 106 -262 108 -236C109 -212 96 -200 76 -200H-14C-38 -200 -48 -214 -48 -238C-48 -264 -42 -282 -22 -282Z" fill="#0E1112"></path><path d="M-22 -266H12" fill="none" stroke="#2F3A3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-92 -196L-72 -186V-150L-98 -142Z" fill="#029336"></path>
+<g ref="{{r.eyes}}" fill="#38E070"><g ref="{{r.e0}}"><g class="blink"><rect x="8.5" y="-261" width="19" height="42" rx="8"></rect><rect x="56.5" y="-261" width="19" height="42" rx="8"></rect></g></g><g ref="{{r.e1}}" display="none" fill="none" stroke="#38E070" stroke-width="10"><path d="M4 -230C8 -254 28 -254 32 -230M52 -230C56 -254 76 -254 80 -230"></path></g><g ref="{{r.e2}}" display="none"><circle cx="16" cy="-241" r="20"></circle><circle cx="68" cy="-241" r="20"></circle><circle cx="18" cy="-241" r="8" fill="#0E1112"></circle><circle cx="70" cy="-241" r="8" fill="#0E1112"></circle></g><g ref="{{r.e3}}" display="none"><rect x="4" y="-243" width="28" height="11" rx="5"></rect><rect x="52" y="-243" width="28" height="11" rx="5"></rect></g></g>
+<g ref="{{r.hand}}"><g class="wave"><path d="M98 -150C122 -148 134 -164 138 -186" fill="none" stroke="#0E1112" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="139" cy="-196" r="16" fill="#029336"></circle></g></g><circle cx="96" cy="-150" r="15" fill="#007A2C"></circle>
+</g></g>
+</g>
+</svg>
+<div ref="{{r.hero}}" style="position: absolute; left: clamp(20px, 4vw, 56px); top: clamp(24px, 3.6vw, 52px); max-width: min(720px, 88vw); pointer-events: none">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 6.6vw, 94px); line-height: .96; letter-spacing: -0.055em">I build robots. Drive this one.</h1>
+<p style="margin: clamp(12px, 1.6vw, 22px) 0 0; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.5; max-width: 590px; color: #1D2022">I'm Emmy, an embedded systems engineer in Port Harcourt. Every stop on this road is something I've worked on.</p>
+</div>
+</div>
+
+<div style="background: #007A2C; color: #FFFFFF">
+<div style="padding: 18px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px">
+<div aria-live="polite" style="flex: 1 1 340px; min-width: 0; min-height: calc(92px - 2.6vw)"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700; letter-spacing: -0.03em">{{stopName}}</div><div style="font-size: 16px; line-height: 1.5; color: #FFFFFF">{{stopText}}</div></div>
+<div style="flex: 1 1 340px; display: flex; flex-flow: row-reverse wrap; align-items: center; gap: 10px">
+<div style="display: flex; gap: 10px">
+<button type="button" class="k" aria-label="Drive left" onPointerDown="{{goL}}" onPointerUp="{{halt}}" onPointerLeave="{{halt}}" onPointerCancel="{{halt}}" onClick="{{nudgeL}}" style="width: 64px; height: 52px; border: 0; border-radius: 14px; background: #1D2022; color: #FFFFFF; cursor: pointer; touch-action: none; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"></path></svg></button>
+<button type="button" class="k" aria-label="Drive right" onPointerDown="{{goR}}" onPointerUp="{{halt}}" onPointerLeave="{{halt}}" onPointerCancel="{{halt}}" onClick="{{nudgeR}}" style="width: 64px; height: 52px; border: 0; border-radius: 14px; background: #1D2022; color: #FFFFFF; cursor: pointer; touch-action: none; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7 -7 7"></path></svg></button>
+</div>
+<sc-if value="{{hasAct}}" hint-placeholder-val="{{ false }}"><button type="button" class="m" onClick="{{act}}" style="font: inherit; font-size: 16px; font-weight: 700; min-height: 52px; padding: 0 24px; border: 0; border-radius: 99px; background: #EEFFEA; color: #1D2022; cursor: pointer">{{actText}}</button></sc-if>
+<sc-if value="{{hasLink}}" hint-placeholder-val="{{ false }}"><a class="m" href="{{stopHref}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 99px; background: #EEFFEA; color: #1D2022; font-size: 16px; font-weight: 700; text-decoration: none">{{linkText}}</a></sc-if>
+</div>
+</div>
+</div>
+</section><section id="work" style="background: #EEFFEA; color: #1D2022">
+<div style="max-width: 1340px; margin: 0 auto; padding: 104px clamp(20px, 4vw, 56px) 40px">
+<h2 style="margin: 0 0 clamp(40px, 5vw, 80px); font-family: 'Space Grotesk', sans-serif; font-size: clamp(50px, 9.4vw, 142px); line-height: .88; letter-spacing: -0.07em; font-weight: 700">All the <span style="color: #007A2C">stops</span></h2>
+<div style="position: relative">
+<svg class="wide" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible" fill="none"><path d="M-60 21H88C112 21 112 71 88 71H-60" stroke="#A9DDB2" stroke-width="30" stroke-linecap="round" vector-effect="non-scaling-stroke"></path><path d="M-60 21H88C112 21 112 71 88 71H-60" stroke="#007A2C" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg><svg class="slim" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible" fill="none"><path d="M-20 11H74C112 11 112 36 74 36H26C-12 36 -12 61 26 61H74C112 61 112 86 74 86H-20" stroke="#A9DDB2" stroke-width="30" stroke-linecap="round" vector-effect="non-scaling-stroke"></path><path d="M-20 11H74C112 11 112 36 74 36H26C-12 36 -12 61 26 61H74C112 61 112 86 74 86H-20" stroke="#007A2C" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg>
+<div class="map">
+<a class="obj cell" href="Project.dc.html" style="--d: 0; --p: 0; color: #1D2022; text-decoration: none; display: flex; flex-direction: column; align-items: center; text-align: center"><svg aria-hidden="true" viewBox="-26 -22 292 250" style="display: block; width: 100%"><path d="M-10 90C0 6 80 -14 140 -10C220 -8 262 40 254 110C250 190 190 222 120 218C40 218 -20 180 -10 90Z" fill="#BFE8C7"></path><g transform="translate(24 20) scale(.8)"><rect x="38" y="14" width="164" height="180" rx="12" fill="#454E50"></rect><rect x="54" y="30" width="132" height="148" rx="3" fill="#FFFFFF"></rect><path d="M101.4 64.9C97.1 55.5 91.4 52.6 87.0 51.9M87.4 51.9A4.0 4.0 0 1 0 79.5 51.9A4.0 4.0 0 1 0 87.4 51.9M80.6 139.8C74.1 86.5 87.8 57.7 120.2 57.7C153.3 57.7 162.6 86.5 156.2 139.8C154.0 144.1 149.7 143.4 149.0 138.3C146.8 118.9 134.6 108.1 118.0 108.1C101.4 108.1 89.2 118.9 87.0 138.3C86.3 143.4 82.0 144.1 80.6 139.8ZM110.1 68.5H140.3C151.1 68.5 156.2 75.7 156.9 85.0C157.2 93.7 152.6 98.0 145.4 98.0H113.0C104.3 98.0 100.7 93.0 100.7 84.3C100.7 75.0 102.9 68.5 110.1 68.5ZM124.5 77.8V89.4M141.8 77.8V89.4M146.1 141.2A28.1 28.1 0 1 0 89.9 141.2A28.1 28.1 0 1 0 146.1 141.2M137.4 141.2A19.4 19.4 0 1 0 98.6 141.2A19.4 19.4 0 1 0 137.4 141.2M109.4 139.8L126.6 133.3M109.4 146.2L126.6 139.8M109.4 152.7L126.6 146.2M156.2 116.0C161.9 116.7 166.2 111.0 167.7 104.5M173.1 99.4A5.0 5.0 0 1 0 163.0 99.4A5.0 5.0 0 1 0 173.1 99.4" fill="none" stroke="#007A2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><rect x="32" y="92" width="176" height="14" rx="4" fill="#029336"></rect><path d="M150 106L142 90H158Z" fill="#FFFFFF"></path><rect x="136" y="82" width="28" height="24" rx="5" fill="#0E1112"></rect><circle cx="150" cy="94" r="4" fill="#38E070"></circle><rect x="56" y="192" width="30" height="8" rx="3" fill="#76827D"></rect><rect x="154" y="192" width="30" height="8" rx="3" fill="#76827D"></rect></g></svg><span style="display: block; position: relative; margin-top: -14px; background: #FFFFFF; border-radius: 18px; padding: 12px 18px 14px"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(19px, 1.9vw, 27px); line-height: 1.1; font-weight: 700; letter-spacing: -0.04em">da Vinci 2.0</span><span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.35">An old laser cutter that draws with a pen.</span></span></a>
+<a class="obj cell" href="Project.dc.html" style="--d: 1; --p: 1; color: #1D2022; text-decoration: none; display: flex; flex-direction: column; align-items: center; text-align: center"><svg aria-hidden="true" viewBox="-26 -22 292 250" style="display: block; width: 100%"><path d="M-10 90C0 6 80 -14 140 -10C220 -8 262 40 254 110C250 190 190 222 120 218C40 218 -20 180 -10 90Z" fill="#1D2022"></path><g transform="translate(24 20) scale(.8)"><rect x="44" y="112" width="152" height="16" rx="6" fill="#B7D6BE"></rect><rect x="30" y="126" width="180" height="34" rx="12" fill="#FFFFFF"></rect><rect x="30" y="146" width="180" height="14" rx="7" fill="#B7D6BE"></rect><rect x="78" y="76" width="64" height="38" rx="6" fill="#007A2C"></rect><rect x="88" y="86" width="20" height="18" rx="3" fill="#0E1112"></rect><circle cx="124" cy="90" r="4" fill="#38E070"></circle><circle cx="124" cy="102" r="4" fill="#FFFFFF"></circle><path d="M150 112V62" fill="none" stroke="#76827D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="150" cy="58" r="7" fill="#38E070"></circle><circle cx="70" cy="172" r="28" fill="#454E50"></circle><circle cx="70" cy="172" r="21" fill="#0E1112"></circle><rect x="65" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(0 70 172)"></rect><rect x="65" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(45 70 172)"></rect><rect x="65" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(90 70 172)"></rect><rect x="65" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(135 70 172)"></rect><rect x="65" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(180 70 172)"></rect><rect x="65" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(225 70 172)"></rect><rect x="65" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(270 70 172)"></rect><rect x="65" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(315 70 172)"></rect><circle cx="70" cy="172" r="7" fill="#FFFFFF"></circle><circle cx="170" cy="172" r="28" fill="#454E50"></circle><circle cx="170" cy="172" r="21" fill="#0E1112"></circle><rect x="165" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(0 170 172)"></rect><rect x="165" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(45 170 172)"></rect><rect x="165" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(90 170 172)"></rect><rect x="165" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(135 170 172)"></rect><rect x="165" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(180 170 172)"></rect><rect x="165" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(225 170 172)"></rect><rect x="165" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(270 170 172)"></rect><rect x="165" y="142" width="10" height="9" rx="4" fill="#FFFFFF" transform="rotate(315 170 172)"></rect><circle cx="170" cy="172" r="7" fill="#FFFFFF"></circle></g></svg><span style="display: block; position: relative; margin-top: -14px; background: #FFFFFF; border-radius: 18px; padding: 12px 18px 14px"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(19px, 1.9vw, 27px); line-height: 1.1; font-weight: 700; letter-spacing: -0.04em">Omni robot</span><span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.35">Slides in any direction without turning.</span></span></a>
+<a class="obj cell" href="Project.dc.html" style="--d: 2; --p: 3; color: #1D2022; text-decoration: none; display: flex; flex-direction: column; align-items: center; text-align: center"><svg aria-hidden="true" viewBox="-26 -22 292 250" style="display: block; width: 100%"><path d="M-10 90C0 6 80 -14 140 -10C220 -8 262 40 254 110C250 190 190 222 120 218C40 218 -20 180 -10 90Z" fill="#BFE8C7"></path><g transform="translate(24 20) scale(.8)"><path d="M52 200L62 160H118L128 200Z" fill="#76827D"></path><rect x="44" y="190" width="92" height="10" rx="4" fill="#454E50"></rect><path d="M90 154L122 70L190 86" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></path><path d="M90 154L122 70" fill="none" stroke="#B7D6BE" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="90" cy="154" r="20" fill="#029336"></circle><circle cx="90" cy="154" r="8" fill="#FFFFFF"></circle><circle cx="122" cy="70" r="17" fill="#029336"></circle><circle cx="122" cy="70" r="7" fill="#FFFFFF"></circle><circle cx="190" cy="86" r="13" fill="#029336"></circle><path d="M190 100V112M190 112L176 122V138M190 112L204 122V138" fill="none" stroke="#76827D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="190" cy="142" r="14" fill="#38E070"></circle></g></svg><span style="display: block; position: relative; margin-top: -14px; background: #FFFFFF; border-radius: 18px; padding: 12px 18px 14px"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(19px, 1.9vw, 27px); line-height: 1.1; font-weight: 700; letter-spacing: -0.04em">Five-axis arm</span><span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.35">One stripped shoulder gear so far.</span></span></a>
+<a class="obj cell" href="Project.dc.html" style="--d: 3; --p: 2; color: #1D2022; text-decoration: none; display: flex; flex-direction: column; align-items: center; text-align: center"><svg aria-hidden="true" viewBox="-26 -22 292 250" style="display: block; width: 100%"><path d="M-10 90C0 6 80 -14 140 -10C220 -8 262 40 254 110C250 190 190 222 120 218C40 218 -20 180 -10 90Z" fill="#007A2C"></path><g transform="translate(24 20) scale(.8)"><rect x="40" y="28" width="160" height="160" rx="14" fill="#454E50"></rect><rect x="50" y="38" width="140" height="140" rx="8" fill="#0E1112"></rect><rect x="58" y="46" width="11" height="11" rx="3" fill="#263034"></rect><rect x="74" y="46" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="90" y="46" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="106" y="46" width="11" height="11" rx="3" fill="#263034"></rect><rect x="122" y="46" width="11" height="11" rx="3" fill="#263034"></rect><rect x="138" y="46" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="154" y="46" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="170" y="46" width="11" height="11" rx="3" fill="#263034"></rect><rect x="58" y="62" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="74" y="62" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="90" y="62" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="106" y="62" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="122" y="62" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="138" y="62" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="154" y="62" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="170" y="62" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="58" y="78" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="74" y="78" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="90" y="78" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="106" y="78" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="122" y="78" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="138" y="78" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="154" y="78" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="170" y="78" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="58" y="94" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="74" y="94" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="90" y="94" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="106" y="94" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="122" y="94" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="138" y="94" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="154" y="94" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="170" y="94" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="58" y="110" width="11" height="11" rx="3" fill="#263034"></rect><rect x="74" y="110" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="90" y="110" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="106" y="110" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="122" y="110" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="138" y="110" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="154" y="110" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="170" y="110" width="11" height="11" rx="3" fill="#263034"></rect><rect x="58" y="126" width="11" height="11" rx="3" fill="#263034"></rect><rect x="74" y="126" width="11" height="11" rx="3" fill="#263034"></rect><rect x="90" y="126" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="106" y="126" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="122" y="126" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="138" y="126" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="154" y="126" width="11" height="11" rx="3" fill="#263034"></rect><rect x="170" y="126" width="11" height="11" rx="3" fill="#263034"></rect><rect x="58" y="142" width="11" height="11" rx="3" fill="#263034"></rect><rect x="74" y="142" width="11" height="11" rx="3" fill="#263034"></rect><rect x="90" y="142" width="11" height="11" rx="3" fill="#263034"></rect><rect x="106" y="142" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="122" y="142" width="11" height="11" rx="3" fill="#38E070"></rect><rect x="138" y="142" width="11" height="11" rx="3" fill="#263034"></rect><rect x="154" y="142" width="11" height="11" rx="3" fill="#263034"></rect><rect x="170" y="142" width="11" height="11" rx="3" fill="#263034"></rect><rect x="58" y="158" width="11" height="11" rx="3" fill="#263034"></rect><rect x="74" y="158" width="11" height="11" rx="3" fill="#263034"></rect><rect x="90" y="158" width="11" height="11" rx="3" fill="#263034"></rect><rect x="106" y="158" width="11" height="11" rx="3" fill="#263034"></rect><rect x="122" y="158" width="11" height="11" rx="3" fill="#263034"></rect><rect x="138" y="158" width="11" height="11" rx="3" fill="#263034"></rect><rect x="154" y="158" width="11" height="11" rx="3" fill="#263034"></rect><rect x="170" y="158" width="11" height="11" rx="3" fill="#263034"></rect><rect x="96" y="10" width="48" height="20" rx="8" fill="#FFFFFF"></rect><circle cx="120" cy="20" r="6" fill="#0E1112"></circle><rect x="62" y="188" width="26" height="12" rx="3" fill="#76827D"></rect><rect x="152" y="188" width="26" height="12" rx="3" fill="#76827D"></rect></g></svg><span style="display: block; position: relative; margin-top: -14px; background: #FFFFFF; border-radius: 18px; padding: 12px 18px 14px"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(19px, 1.9vw, 27px); line-height: 1.1; font-weight: 700; letter-spacing: -0.04em">Finger arcade</span><span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.35">LED games you play by pointing.</span></span></a>
+<a class="obj cell" href="Project.dc.html" style="--d: 7; --p: 4; color: #1D2022; text-decoration: none; display: flex; flex-direction: column; align-items: center; text-align: center"><svg aria-hidden="true" viewBox="-26 -22 292 250" style="display: block; width: 100%"><path d="M-10 90C0 6 80 -14 140 -10C220 -8 262 40 254 110C250 190 190 222 120 218C40 218 -20 180 -10 90Z" fill="#007A2C"></path><g transform="translate(24 20) scale(.8)"><rect x="72" y="26" width="96" height="174" rx="20" fill="#FFFFFF"></rect><rect x="72" y="26" width="20" height="174" rx="10" fill="#B7D6BE"></rect><rect x="86" y="44" width="70" height="78" rx="8" fill="#0E1112"></rect><path d="M104 82L117 96L140 68" fill="none" stroke="#38E070" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="103" cy="152" r="13" fill="#B7D6BE"></circle><circle cx="103" cy="152" r="5" fill="#76827D"></circle><circle cx="141" cy="152" r="13" fill="#8FE0A6"></circle><path d="M135 152L140 157L148 147" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><rect x="104" y="182" width="34" height="6" rx="3" fill="#76827D"></rect></g></svg><span style="display: block; position: relative; margin-top: -14px; background: #FFFFFF; border-radius: 18px; padding: 12px 18px 14px"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(19px, 1.9vw, 27px); line-height: 1.1; font-weight: 700; letter-spacing: -0.04em">Hardware wallet</span><span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.35">Firmware that shows you what you’re signing.</span></span></a>
+<a class="obj cell" href="Project.dc.html" style="--d: 6; --p: 5; color: #1D2022; text-decoration: none; display: flex; flex-direction: column; align-items: center; text-align: center"><svg aria-hidden="true" viewBox="-26 -22 292 250" style="display: block; width: 100%"><path d="M-10 90C0 6 80 -14 140 -10C220 -8 262 40 254 110C250 190 190 222 120 218C40 218 -20 180 -10 90Z" fill="#BFE8C7"></path><g transform="translate(24 20) scale(.8)"><circle cx="120" cy="72" r="70" fill="#38E070" opacity="0.22"></circle><path d="M84 118V74A36 36 0 0 1 156 74V118Z" fill="#38E070"></path><path d="M84 118V74A36 36 0 0 1 100 44C96 60 98 96 98 118Z" fill="#8FF0AE"></path><rect x="76" y="114" width="88" height="13" rx="5" fill="#029336"></rect><path d="M104 127V166M136 127V166" fill="none" stroke="#76827D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="36" y="164" width="168" height="36" rx="6" fill="#FFFFFF"></rect><rect x="36" y="184" width="168" height="16" rx="6" fill="#B7D6BE"></rect><circle cx="52" cy="174" r="3" fill="#76827D"></circle><circle cx="69" cy="174" r="3" fill="#76827D"></circle><circle cx="86" cy="174" r="3" fill="#76827D"></circle><circle cx="103" cy="174" r="3" fill="#76827D"></circle><circle cx="120" cy="174" r="3" fill="#76827D"></circle><circle cx="137" cy="174" r="3" fill="#76827D"></circle><circle cx="154" cy="174" r="3" fill="#76827D"></circle><circle cx="171" cy="174" r="3" fill="#76827D"></circle><circle cx="188" cy="174" r="3" fill="#76827D"></circle></g></svg><span style="display: block; position: relative; margin-top: -14px; background: #FFFFFF; border-radius: 18px; padding: 12px 18px 14px"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(19px, 1.9vw, 27px); line-height: 1.1; font-weight: 700; letter-spacing: -0.04em">Let It Smoke</span><span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.35">A game that lets you burn things. In the works.</span></span></a>
+<a class="obj cell" href="Project.dc.html" style="--d: 5; --p: 7; color: #1D2022; text-decoration: none; display: flex; flex-direction: column; align-items: center; text-align: center"><svg aria-hidden="true" viewBox="-26 -22 292 250" style="display: block; width: 100%"><path d="M-10 90C0 6 80 -14 140 -10C220 -8 262 40 254 110C250 190 190 222 120 218C40 218 -20 180 -10 90Z" fill="#1D2022"></path><g transform="translate(24 20) scale(.8)"><circle cx="54" cy="156" r="40" fill="none" stroke="#454E50" stroke-width="8"></circle><path d="M16 156H92M54 118V194M27 129L81 183M81 129L27 183" stroke="#76827D" stroke-width="2.500"></path><circle cx="190" cy="156" r="40" fill="none" stroke="#454E50" stroke-width="8"></circle><path d="M152 156H228M190 118V194M163 129L217 183M217 129L163 183" stroke="#76827D" stroke-width="2.500"></path><path d="M54 156L110 160L160 84L96 100L110 160M54 156L96 100M190 156L156 56H176" fill="none" stroke="#029336" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><rect x="76" y="86" width="40" height="11" rx="5" fill="#FFFFFF"></rect><rect x="112" y="104" width="26" height="42" rx="6" fill="#FFFFFF"></rect><circle cx="125" cy="125" r="5" fill="#38E070"></circle><rect x="20" y="76" width="62" height="36" rx="6" fill="#FFFFFF"></rect><rect x="20" y="76" width="16" height="36" rx="6" fill="#B7D6BE"></rect></g></svg><span style="display: block; position: relative; margin-top: -14px; background: #FFFFFF; border-radius: 18px; padding: 12px 18px 14px"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(19px, 1.9vw, 27px); line-height: 1.1; font-weight: 700; letter-spacing: -0.04em">Swyft Mobility</span><span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.35">App and backend for e-bike deliveries.</span></span></a>
+<a class="obj cell" href="Project.dc.html" style="--d: 4; --p: 6; color: #1D2022; text-decoration: none; display: flex; flex-direction: column; align-items: center; text-align: center"><svg aria-hidden="true" viewBox="-26 -22 292 250" style="display: block; width: 100%"><path d="M-10 90C0 6 80 -14 140 -10C220 -8 262 40 254 110C250 190 190 222 120 218C40 218 -20 180 -10 90Z" fill="#BFE8C7"></path><g transform="translate(24 20) scale(.8)"><path d="M46 176V72C46 62 54 58 62 60L98 66C104 92 120 108 146 116L192 130C212 138 218 154 218 176Z" fill="#FFFFFF"></path><path d="M46 176V72C46 62 54 58 62 60L72 62C66 100 70 140 74 176Z" fill="#B7D6BE"></path><path d="M150 176C152 152 170 138 196 132C212 138 218 154 218 176Z" fill="#029336"></path><rect x="38" y="172" width="188" height="28" rx="12" fill="#FFFFFF"></rect><rect x="38" y="186" width="188" height="14" rx="7" fill="#B7D6BE"></rect><path d="M108 92L124 82M118 104L134 94M132 113L146 103" fill="none" stroke="#007A2C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="82" y="120" width="42" height="34" rx="6" fill="#0E1112"></rect><rect x="90" y="128" width="18" height="18" rx="3" fill="#38E070"></rect><path d="M176 104C184 98 196 98 204 104M168 92C180 82 200 82 212 92" fill="none" stroke="#38E070" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span style="display: block; position: relative; margin-top: -14px; background: #FFFFFF; border-radius: 18px; padding: 12px 18px 14px"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(19px, 1.9vw, 27px); line-height: 1.1; font-weight: 700; letter-spacing: -0.04em">Step-to-Sign</span><span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.35">A crypto wallet in a shoe. You sign with your foot.</span></span></a>
+</div>
+</div>
+</div>
+</section>
+<section id="videos" style="background: #EEFFEA; color: #1D2022; overflow: hidden; position: relative">
+<div style="padding: 130px clamp(20px, 4vw, 56px) 110px; position: relative; text-align: center">
+<div style="display: flex; justify-content: center; gap: clamp(12px, 3vw, 44px)"><div style="flex: 0 0 clamp(172px, 19.5vw, 280px); transform: translateY(30px) rotate(-5deg)"><div style="width: 100%; box-sizing: border-box; padding: 9px; border-radius: 34px; background: #0E1112"><div data-picture-slot="" style="width: 100%; aspect-ratio: 9 / 16; border-radius: 26px; background: #C5E8CB; color: #1D2022; display: grid; place-items: center; font-size: 16px; font-weight: 600">Clip 1</div></div></div><div style="flex: 0 0 clamp(172px, 19.5vw, 280px); transform: translateY(0px) rotate(0deg)"><div style="width: 100%; box-sizing: border-box; padding: 9px; border-radius: 34px; background: #0E1112"><div data-picture-slot="" style="width: 100%; aspect-ratio: 9 / 16; border-radius: 26px; background: #C5E8CB; color: #1D2022; display: grid; place-items: center; font-size: 16px; font-weight: 600">Clip 2</div></div></div><div style="flex: 0 0 clamp(172px, 19.5vw, 280px); transform: translateY(30px) rotate(5deg)"><div style="width: 100%; box-sizing: border-box; padding: 9px; border-radius: 34px; background: #0E1112"><div data-picture-slot="" style="width: 100%; aspect-ratio: 9 / 16; border-radius: 26px; background: #C5E8CB; color: #1D2022; display: grid; place-items: center; font-size: 16px; font-weight: 600">Clip 3</div></div></div></div>
+<h2 style="margin: 84px 0 26px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(48px, 9.4vw, 142px); line-height: .9; letter-spacing: -0.07em; font-weight: 700">I film the fails too</h2>
+<a href="https://www.tiktok.com/@emmy_codes775" target="_blank" rel="noopener" style="display: inline-block; background: #1D2022; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 99px">Watch on TikTok</a>
+</div>
+</section>
+<footer style="background: #007A2C; color: #FFFFFF">
+<div style="padding: 96px clamp(20px, 4vw, 56px) 0">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 6.9vw, 106px); line-height: 1; letter-spacing: -0.055em; font-weight: 700; max-width: 1300px; text-wrap: balance">I can build you the robot, the firmware inside it and the app that talks to it.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px"><a href="mailto:emmycodes775@gmail.com" style="margin: 56px 0 64px; background: #EEFFEA; color: #1D2022; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(20px, 2.6vw, 36px); letter-spacing: -0.04em; padding: clamp(18px, 2vw, 28px) clamp(24px, 3vw, 44px); border-radius: 99px">emmycodes775@gmail.com</a><svg aria-hidden="true" viewBox="-160 -346 330 346" style="display: block; width: clamp(180px, 20vw, 290px); margin-left: auto"><g transform="scale(-1 1)"><path d="M-46 -292C-58 -318 -74 -326 -92 -328" fill="none" stroke="#76827D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="-96" cy="-328" r="12" fill="#38E070"></circle><circle cx="0" cy="-80" r="80" fill="#454E50"></circle><circle cx="0" cy="-80" r="69.6" fill="#0E1112"></circle><g transform="translate(0 -80) scale(0.0987) translate(-710 -710)" fill="#EEFFEA"><path d="M1189 349A600 600 0 0 0 172 972L316 925A443 443 0 0 1 891 306L459 478L463 621ZM231 1071A600 600 0 0 0 1248 448L1104 495A443 443 0 0 1 529 1114L961 942L957 799ZM957 539L463 714L463 881L957 706Z"></path></g><path d="M-18 -302V-326H30V-302" fill="none" stroke="#029336" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-104 -84C-122 -232 -84 -312 6 -312C98 -312 124 -232 106 -84C100 -72 88 -74 86 -88C80 -142 46 -172 0 -172C-46 -172 -80 -142 -86 -88C-88 -74 -100 -72 -104 -84Z" fill="#EEFFEA"></path><path d="M-104 -84C-122 -232 -84 -312 6 -312C-46 -296 -74 -238 -70 -128C-80 -116 -84 -102 -86 -88C-88 -74 -100 -72 -104 -84Z" fill="#B7D6BE"></path><path d="M-22 -282H62C92 -282 106 -262 108 -236C109 -212 96 -200 76 -200H-14C-38 -200 -48 -214 -48 -238C-48 -264 -42 -282 -22 -282Z" fill="#0E1112"></path><path d="M-92 -196L-72 -186V-150L-98 -142Z" fill="#029336"></path><path d="M4 -230C8 -254 28 -254 32 -230M52 -230C56 -254 76 -254 80 -230" fill="none" stroke="#38E070" stroke-width="10" stroke-linecap="round"></path><path d="M98 -150C122 -148 134 -164 138 -186" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="139" cy="-196" r="16" fill="#029336"></circle><circle cx="96" cy="-150" r="15" fill="#007A2C"></circle></g></svg></div>
+</div>
+<div style="background: #1D2022; padding: 26px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 17px; font-weight: 600"><span>Port Harcourt, Nigeria</span><span style="display: flex; gap: 28px"><a href="https://www.tiktok.com/@emmy_codes775" style="color: #FFFFFF">TikTok</a><a href="https://x.com/emmycodes775" style="color: #FFFFFF">X</a><a href="https://github.com/Emmybrown775" style="color: #FFFFFF">GitHub</a></span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3691}}'>
+const G = 540, END = 7180, WORLD = 7640;
+const STOPS = [
+  { from: 0, name: 'Start', text: 'Use the arrow keys, hold the buttons, or tap the road.' },
+  { from: 880, name: 'da Vinci 2.0', text: 'Hold still. This old laser cutter draws whoever turns up.', href: 'Project.dc.html' },
+  { from: 1640, name: 'Omni robot', text: 'Hop on. It slides in any direction without turning.', href: 'Project.dc.html' },
+  { from: 2860, name: 'Five-axis arm', text: 'Keep driving and it lifts you over.', href: 'Project.dc.html' },
+  { from: 3700, name: 'Hardware wallet firmware', text: 'Nothing opens until you check the screen and approve.', href: 'Project.dc.html' },
+  { from: 4560, name: 'Let It Smoke', text: "There's no resistor in this circuit. Flip the switch anyway.", href: 'Project.dc.html' },
+  { from: 5460, name: 'Swyft Mobility', text: 'Last stretch is by e-bike.', href: 'Project.dc.html' },
+  { from: 6780, name: 'End of the road', text: 'Tell me what you want built.', href: 'mailto:emmycodes775@gmail.com', link: 'Email me' }
+];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const smooth = (v, a, b) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const joint = (ax, ay, bx, by, l1, l2, side) => {
+  const dx = bx - ax, dy = by - ay, d = clamp(Math.hypot(dx, dy), Math.abs(l1 - l2) + 1, l1 + l2 - 0.01);
+  const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - a * a)), k = Math.hypot(dx, dy) || 1;
+  return [ax + a * dx / k - side * h * dy / k, ay + a * dy / k + side * h * dx / k];
+};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { stop: 0, open: false, led: 0 };
+    this.el = {}; this.r = {};
+    ['stage', 'svg', 'lit', 'back', 'sketch', 'beam', 'pen', 'omni', 'ow1', 'ow2', 'arm', 'arm2', 'elbow', 'claw', 'door', 'smoke', 'bike', 'bw1', 'bw2', 'bot', 'body', 'eyes', 'e0', 'e1', 'e2', 'e3', 'ant', 'hand', 'wheel', 'hero'].forEach((k) => { this.r[k] = (n) => { this.el[k] = n; }; });
+    this.x = 300; this.v = 0; this.dir = 0; this.goal = null; this.cam = 0; this.roll = 0; this.draw = 0; this.lift = null; this.doorY = 0; this.smokeT = -1; this.lean = 0; this.look = 1; this.side = 1;
+    let d = 'M-200 585', x = -200, up = false;
+    while (x < 8600) { x += 300; d += 'H' + x + 'l24 ' + (up ? 24 : -24); x += 24; up = !up; }
+    this.trace = 'M-200 585H8600';
+    this.trace2 = d.replace('585', '622');
+    this.tick = this.tick.bind(this);
+    const drive = (n) => (e) => { e.stopPropagation(); this.goal = null; this.dir = n; this.wake(); };
+    const nudge = (n) => (e) => { e.stopPropagation(); if (e.detail === 0) { this.goal = clamp(this.x + n * 220, 90, END); this.wake(); } };
+    this.on = {
+      goL: drive(-1), goR: drive(1), nudgeL: nudge(-1), nudgeR: nudge(1),
+      halt: () => { this.dir = 0; },
+      keyDown: (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); this.goal = null; this.dir = e.key === 'ArrowRight' ? 1 : -1; this.wake(); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.act(); }
+      },
+      keyUp: (e) => { if (/^Arrow(Left|Right)$/.test(e.key)) this.dir = 0; },
+      tap: (e) => { const b = this.el.stage.getBoundingClientRect(); this.goal = clamp(this.cam + (e.clientX - b.left) * 640 / b.height, 90, END); this.wake(); },
+      act: () => this.act()
+    };
+  }
+  componentDidMount() {
+    this.len = this.el.sketch.getTotalLength();
+    this.el.sketch.setAttribute('stroke-dasharray', this.len);
+    this.ro = new ResizeObserver(() => this.paint(0)); this.ro.observe(this.el.stage);
+    this.paint(0);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); }
+  act() {
+    if (this.state.stop === 4 && !this.state.open) { this.setState({ open: true }); this.wake(); }
+    if (this.state.stop === 5) {
+      if (this.state.led === 0) { this.setState({ led: 1 }); this.burnAt = performance.now() + 900; }
+      else if (this.state.led === 2) { this.setState({ led: 0 }); this.smokeT = -1; }
+      this.wake();
+    }
+  }
+  wake() { if (!this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame(this.tick); } }
+  tick(now) {
+    const dt = Math.min(0.033, Math.max(0.001, (now - this.last) / 1000)); this.last = now;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const x0 = this.x;
+    if (this.lift) {
+      this.lift.t = calm ? 1 : Math.min(1, this.lift.t + dt / 1.9);
+      const s = this.lift.dir > 0 ? this.lift.t : 1 - this.lift.t;
+      this.phi = Math.PI * s * s * (3 - 2 * s);
+      if (this.lift.t >= 1) { this.x = this.lift.dir > 0 ? 3512 : 3188; this.v = 0; this.lift = null; }
+    } else {
+      let want = this.dir;
+      if (this.goal !== null) { const g = this.goal - this.x; if (Math.abs(g) < 5) this.goal = null; else want = clamp(g / 90, -1, 1); }
+      this.v += (want * 470 - this.v) * Math.min(1, dt * 5.5);
+      if (!want && Math.abs(this.v) < 4) this.v = 0;
+      let nx = clamp(this.x + this.v * dt, 90, END);
+      if (x0 <= 3190 && nx > 3190) { nx = 3190; this.lift = { dir: 1, t: 0 }; }
+      else if (x0 >= 3510 && nx < 3510) { nx = 3510; this.lift = { dir: -1, t: 0 }; }
+      if (!this.state.open && x0 <= 4040 && nx > 4040) { nx = 4040; this.v = 0; if (this.goal !== null) this.goal = null; }
+      this.x = nx;
+    }
+    const riding = (this.x > 1950 && this.x < 2550) || (this.x > 5750 && this.x < 6700);
+    if (!this.lift && !riding) this.roll += (this.x - x0) / 46.4 * 57.3;
+    if (this.x > 900 && this.x < 1640) this.draw = calm ? 1 : Math.min(1, this.draw + dt / 4.5);
+    if (this.state.open) this.doorY += (-225 - this.doorY) * (calm ? 1 : Math.min(1, dt * 5));
+    if (this.state.led === 1 && now > this.burnAt) { this.setState({ led: 2 }); this.smokeT = 0; }
+    if (this.smokeT >= 0) this.smokeT = Math.min(1, this.smokeT + dt / 2.6);
+    this.lean += (clamp(this.v / 470, -1, 1) * 9 - this.lean) * Math.min(1, dt * 7);
+    if (Math.abs(this.v) > 25 && !this.lift) this.side = this.v > 0 ? 1 : -1;
+    this.look = calm ? this.side : this.look + clamp(this.side - this.look, -dt * 9, dt * 9);
+    this.paint(calm ? 1 : Math.min(1, dt * 5));
+    let stop = 0; STOPS.forEach((s, i) => { if (this.x >= s.from) stop = i; });
+    if (stop !== this.state.stop) this.setState({ stop });
+    const busy = this.dir || this.goal !== null || this.lift || Math.abs(this.v) > 1 || this.camGap > 0.5 || Math.abs(this.lean) > 0.1 || this.look !== this.side
+      || (this.draw > 0 && this.draw < 1 && this.x > 900 && this.x < 1640) || (this.state.open && this.doorY > -224) || this.state.led === 1 || (this.smokeT >= 0 && this.smokeT < 1);
+    this.raf = busy ? requestAnimationFrame(this.tick) : 0;
+  }
+  paint(ease) {
+    const e = this.el, x = this.x; if (!e.svg || !e.stage) return;
+    const set = (k, a, v) => e[k] && e[k].setAttribute(a, v);
+    const w = e.stage.clientWidth / Math.max(1, e.stage.clientHeight) * 640;
+    const lead = w * (w < 700 ? 0.3 : 0.36);
+    const cam = clamp(x - lead - Math.max(0, 300 - lead) * (1 - smooth(x, 300, 800)), 0, Math.max(0, WORLD - w));
+    this.camGap = Math.abs(cam - this.cam); this.cam += (cam - this.cam) * (ease || 1);
+    set('svg', 'viewBox', this.cam.toFixed(1) + ' 0 ' + w.toFixed(1) + ' 640');
+    set('back', 'transform', 'translate(' + (this.cam * 0.5).toFixed(1) + ' 0)');
+    e.hero.style.transform = 'translateX(' + (-this.cam * e.stage.clientHeight / 640).toFixed(1) + 'px)';
+    set('lit', 'width', Math.max(0, x));
+
+    let y = G - 70 * (clamp((x - 1700) / 138, 0, 1) - clamp((x - 2662) / 138, 0, 1));
+    y -= 126 * (smooth(x, 5610, 5750) - smooth(x, 6700, 6840));
+    let bx = x, face = 0;
+    const L = 155, sx = 3350, sy = 370;
+    let phi = x < sx ? 0 : Math.PI;
+    if (this.lift) { phi = this.phi || (this.lift.dir > 0 ? 0 : Math.PI); face = 2; }
+    const rad = 160 + 134 * Math.sin(phi), gx = sx - rad * Math.cos(phi), gy = 346 - rad * Math.sin(phi);
+    if (this.lift) { bx = gx; y = gy + 196; }
+    const [ex, ey] = joint(sx, sy, gx, gy - 24, L, L, phi < Math.PI / 2 ? 1 : -1);
+    const ad = 'M' + sx + ' ' + sy + 'L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + 'L' + gx.toFixed(1) + ' ' + (gy - 24).toFixed(1);
+    set('arm', 'd', ad); set('arm2', 'd', ad); set('elbow', 'cx', ex); set('elbow', 'cy', ey); set('claw', 'transform', 'translate(' + gx.toFixed(1) + ' ' + (gy - 8).toFixed(1) + ')');
+
+    const ox = clamp(x, 1950, 2550), kx = clamp(x, 5750, 6700);
+    set('omni', 'transform', 'translate(' + ox + ' 0)'); ['ow1', 'ow2'].forEach((k) => set(k, 'transform', 'rotate(' + (ox / 23 * 57.3).toFixed(1) + ')'));
+    set('bike', 'transform', 'translate(' + kx + ' 0)'); ['bw1', 'bw2'].forEach((k) => set(k, 'transform', 'rotate(' + (kx / 45 * 57.3).toFixed(1) + ')'));
+    if (this.x > 900 && this.x < 1640 || this.x > 5750 && this.x < 6840 || this.x > 1840 && this.x < 2662 || this.x > 6900) face = 1;
+    if (this.state.led === 1) face = 2; else if (this.state.led === 2 && this.x > 4560 && this.x < 5460) face = 3;
+
+    set('bot', 'transform', 'translate(' + bx.toFixed(1) + ' ' + y.toFixed(1) + ')');
+    const lean = this.lift ? 0 : this.lean, sway = this.lift ? Math.sin((this.lift.t || 0) * 22) * 7 : 0;
+    set('body', 'transform', 'rotate(' + (lean + sway * 0.4).toFixed(2) + ' 0 -46.4) scale(' + (Math.abs(this.look) < 0.12 ? 0.12 : this.look).toFixed(3) + ' 1)');
+    set('eyes', 'transform', 'translate(' + (Math.abs(lean) * 0.9).toFixed(1) + ' 0)');
+    set('ant', 'transform', 'rotate(' + (-Math.abs(lean) * 1.8 + sway).toFixed(1) + ' -46 -292)');
+    set('hand', 'transform', 'rotate(' + (this.lift ? 34 + sway * 3 : Math.abs(lean) * 5).toFixed(1) + ' 96 -150)');
+    set('wheel', 'transform', 'translate(0 -46.4) rotate(' + this.roll.toFixed(1) + ')');
+    [0, 1, 2, 3].forEach((i) => set('e' + i, 'display', i === face ? 'inline' : 'none'));
+    set('door', 'transform', 'translate(0 ' + this.doorY.toFixed(1) + ')');
+    const s = this.smokeT; set('smoke', 'opacity', s < 0 ? 0 : (0.75 - s * 0.45).toFixed(2)); set('smoke', 'transform', 'translate(' + (s * 18).toFixed(1) + ' ' + (-Math.max(0, s) * 40).toFixed(1) + ')');
+    if (this.len) {
+      set('sketch', 'stroke-dashoffset', this.len * (1 - this.draw));
+      const p = e.sketch.getPointAtLength(this.len * this.draw);
+      set('beam', 'transform', 'translate(0 ' + p.y.toFixed(1) + ')');
+      set('pen', 'transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+    }
+  }
+  renderVals() {
+    const { stop, open, led } = this.state, s = STOPS[stop];
+    const actText = stop === 4 && !open ? 'Approve' : stop === 5 ? ['Flip the switch', '', 'Swap the LED'][led] : '';
+    return {
+      r: this.r, ...this.on, trace: this.trace, trace2: this.trace2,
+      tubes: [900, 1500, 2060, 2700, 3260, 3900].map((x) => ({ a: x - 220, b: x - 3 })),
+      pads: [1080, 1700, 3190, 4040, 4880, 5620, 7060],
+      stopName: s.name, stopText: stop === 5 && led === 2 ? 'And that is why you add a resistor.' : stop === 4 && open ? 'Approved. Off you go.' : s.text,
+      hasLink: !!s.href, stopHref: s.href || '', linkText: s.link || 'See how it works', hasAct: !!actText, actText,
+      w1: open ? 'Approved' : 'Open gate?', w2: open ? 'Gate open' : 'For: robot', w3: open ? 'Go ahead' : 'Approve',
+      gateNo: open ? '#FFFFFF' : '#1D2022', gateYes: open ? '#1D2022' : '#029336',
+      lever: led ? 'M176 372L220 372' : 'M176 372L210 342', ledGlow: led === 1 ? 0.4 : 0,
+      ledFill: ['#D2F3D7', '#38E070', '#9AA3A0'][led], ledPins: '#1D2022'
+    };
+  }
+}
+</script>
+</body>
+</html>
