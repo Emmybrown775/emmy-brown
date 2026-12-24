@@ -1,38 +1,147 @@
 @import "tailwindcss";
 
-:root {
-    --background: #252422;
-    --foreground: #403d39;
-    --primary-light: #403d39;
-    --text-color: #ccc5b9;
-    --secondary-color: #eb5e28;
-    --header-color: #fffcf2;
+@theme static {
+  --color-*: initial;
+  --color-mint: #eeffea;
+  --color-charcoal: #1d2022;
+  --color-green: #007a2c;
+  --color-bright: #029336;
+  --color-screen: #38e070; /* the robot's eyes and small lights only */
+  --color-path: #a9ddb2;
+  --color-soft: #bfe8c7;
+  --color-hills: #d2f3d7;
+  --color-white: #ffffff;
+
+  --font-sans: var(--font-manrope), sans-serif;
+  --font-heading: var(--font-space-grotesk), sans-serif;
 }
 
-@theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-primary-light: var(--primary-light);
-    --color-text: var(--text-color);
-    --color-secondary: var(--secondary-color);
-    --color-header: var(--header-color);
-    --font-sans: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
-    }
-}
-
-body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
+@utility gutter {
+  padding-inline: clamp(20px, 4vw, 56px);
 }
 
 html {
-    scroll-behavior: smooth;
+  color-scheme: light;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--color-mint);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+}
+
+button,
+.press {
+  cursor: pointer;
+}
+
+svg text {
+  font-family: var(--font-heading);
+}
+
+/* Focus: bright green on mint, mint where the background is green or dark. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--color-bright);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-mint);
+}
+.inset-focus:focus-visible {
+  outline-offset: -6px;
+}
+
+/* The robot's face and hand */
+.blink,
+.wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.6s infinite;
+}
+.wave {
+  transform-origin: 0% 100%;
+  animation: wave 0.5s ease-in-out 1s 6 alternate;
+}
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+  97.5% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes wave {
+  to {
+    transform: rotate(-26deg);
+  }
+}
+
+/* All the stops: HTML order is 1 to 8, the grid order follows the path. */
+.map {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 18px;
+}
+.map > * {
+  order: var(--slim);
+}
+.path-wide {
+  display: none;
+}
+@media (min-width: 900px) {
+  .map {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 84px 34px;
+  }
+  .map > * {
+    order: var(--wide);
+  }
+  .path-wide {
+    display: block;
+  }
+  .path-slim {
+    display: none;
+  }
+}
+.stop-link > svg {
+  transition: transform 0.25s;
+}
+.stop-link:hover > svg,
+.stop-link:focus-visible > svg {
+  transform: translateY(-14px) rotate(-2deg);
+}
+
+/* The burnt LED's smoke on the Let It Smoke page */
+.smoke {
+  animation: smoke 2.6s linear forwards;
+}
+@keyframes smoke {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 0.3;
+    transform: translate(18px, -40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink,
+  .wave {
+    animation: none;
+  }
+  .smoke {
+    animation-duration: 1ms;
+  }
+  .stop-link > svg {
+    transition: none;
+  }
 }

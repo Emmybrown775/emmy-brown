@@ -1,10 +1,7 @@
-export default function sitemap() {
-  return [
-    {
-      url: "https://emmycodes.pxxl.pro/",
-      lastModified: new Date().toISOString(),
-      changeFrequency: "monthly" as const,
-      priority: 1.0,
-    },
-  ];
+import type { MetadataRoute } from "next";
+import { projects } from "@/content/projects";
+import { site } from "@/content/site";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [{ url: `${site.url}/` }, ...projects.map((p) => ({ url: `${site.url}/work/${p.slug}` }))];
 }
